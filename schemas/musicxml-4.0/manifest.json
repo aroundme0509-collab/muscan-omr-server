@@ -1,0 +1,17 @@
+[
+  {
+    "file": "musicxml.xsd",
+    "url": "https://raw.githubusercontent.com/w3c/musicxml/v4.0/schema/musicxml.xsd",
+    "sha256": "bfe37ed25a9ec00e6f2591d53df260b84efe12aed209ba3ac0a76f9287665a99"
+  },
+  {
+    "file": "xml.xsd",
+    "url": "https://raw.githubusercontent.com/w3c/musicxml/v4.0/schema/xml.xsd",
+    "sha256": "616a3077df5cfc954ac74a75abe9697b95eef7a85dbe09367d995a483e840eb5"
+  },
+  {
+    "file": "xlink.xsd",
+    "url": "https://raw.githubusercontent.com/w3c/musicxml/v4.0/schema/xlink.xsd",
+    "sha256": "6e601f8eeb41618b50e4c7f944dff754e57ea43b602755470dda24c9c2f6df92"
+  }
+]

@@ -1,0 +1,14 @@
+.venv/
+.tmp/
+.run/
+__pycache__/
+.pytest_cache/
+*.pyc
+bundles/*/models/*.onnx
+vendor/homr/**/*.onnx
+vendor/homr/**/*_teaser.png
+config/local.json
+config/*private*
+config/tls-*
+artifacts/
+*.tar.gz

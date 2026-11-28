@@ -1,0 +1,58 @@
+name: muscan-omr
+services:
+  api:
+    image: muscan-omr:480-v1
+    build: .
+    read_only: true
+    init: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    environment:
+      MUSCAN_ISSUER: https://localhost:8443/local-issuer
+      MUSCAN_AUDIENCE: muscan-omr
+    volumes:
+      - data:/var/lib/muscan
+      - ./.run/public.pem:/run/secrets/jwt-public.pem:ro
+    tmpfs:
+      - /tmp:size=64m,mode=1777
+    networks: [front]
+  worker:
+    image: muscan-omr:480-v1
+    command: [python, -m, muscan_server.worker]
+    network_mode: none
+    read_only: true
+    init: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    environment:
+      MUSCAN_WORKER_SLOTS: '2'
+    volumes:
+      - data:/var/lib/muscan
+    tmpfs:
+      - /tmp:size=64m,mode=1777
+    mem_limit: 4g
+    cpus: 4.0
+    pids_limit: 256
+  https:
+    image: caddy:2.10.2-alpine
+    read_only: true
+    cap_drop: [ALL]
+    # 공식 Caddy 실행 파일의 file capability와 bounding set을 맞춘다.
+    cap_add: [NET_BIND_SERVICE]
+    security_opt: [no-new-privileges:true]
+    ports: ['127.0.0.1:8443:8443']
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./.run/tls-cert.pem:/certs/cert.pem:ro
+      - ./.run/tls-key.pem:/certs/key.pem:ro
+    tmpfs:
+      - /data:size=8m
+      - /config:size=8m
+      - /tmp:size=8m
+    networks: [front, edge]
+networks:
+  front:
+    internal: true
+  edge: {}
+volumes:
+  data:

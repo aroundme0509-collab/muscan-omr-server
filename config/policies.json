@@ -1,0 +1,16 @@
+{
+  "normal": {
+    "max_image_bytes": 26214400, "max_request_bytes": 27262976, "max_options_bytes": 4096,
+    "max_pixels": 40000000, "min_side_pixels": 128, "max_side_pixels": 12000,
+    "max_result_bytes": 16777216, "max_active_jobs": 8, "max_running_jobs": 2,
+    "create_requests_per_minute": 10, "read_requests_per_minute": 300,
+    "jobs_per_hour": 60, "jobs_per_day": 300, "max_queue_seconds": 1800, "max_run_seconds": 900
+  },
+  "premium": {
+    "max_image_bytes": 26214400, "max_request_bytes": 27262976, "max_options_bytes": 4096,
+    "max_pixels": 40000000, "min_side_pixels": 128, "max_side_pixels": 12000,
+    "max_result_bytes": 16777216, "max_active_jobs": 16, "max_running_jobs": 4,
+    "create_requests_per_minute": 20, "read_requests_per_minute": 600,
+    "jobs_per_hour": 300, "jobs_per_day": 1500, "max_queue_seconds": 1800, "max_run_seconds": 900
+  }
+}
