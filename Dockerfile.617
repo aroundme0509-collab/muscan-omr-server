@@ -1,0 +1,25 @@
+# MuScan OMR 617 이미지 (homr 커밋 e7195088105cc9329acf62d7ef5d226953dc1f95, 모델 617)
+#
+# Cloud Run 서비스 muscan-api-next / muscan-omr-next(시험)에 배포한 이미지와 같은 구성이다.
+# 1) 이 저장소의 Dockerfile로 현재 운영 509 이미지를 만든다(DEPLOYED-SOURCE.md 참조).
+# 2) 그 이미지를 BASE로 이 파일을 빌드하면 617 원본·가중치가 더해진다.
+#    새 작업은 617로 읽고, 509로 이미 시작한 작업은 같은 509 묶음으로 마저 처리한다.
+#
+#   $env:MUSCAN_BUNDLE = '617'; python tools/fetch_models.py
+#   docker build -f Dockerfile.617 --build-arg BASE=muscan-omr:509-main-22d0570 -t muscan-omr:617 .
+#
+# homr 원본은 수정하지 않으며 별도 CLI 프로세스로 실행한다. 모델 파일은 bundles/617/manifest.json의
+# 공식 다운로드 주소·해시로 복원한다.
+ARG BASE=muscan-omr:509-main-22d0570
+FROM ${BASE}
+USER root
+COPY vendor/homr-617 /srv/vendor/homr-617
+COPY bundles/617 /srv/bundles/617
+COPY muscan_server /srv/muscan_server
+COPY tools /srv/tools
+ENV MUSCAN_BUNDLE=617 MUSCAN_COMPAT_BUNDLES=509-main-22d0570,509
+RUN python tools/prepare_engine.py --aliases-only \
+ && python -c "from muscan_server.config import Settings; from muscan_server.engine import verify; [print(verify(s)['id']) for s in Settings.environment().approved()]" \
+ && PYTHONPATH=/srv/vendor/homr-617 python -B -m homr.main --gpu no --no-title --init \
+ && python tools/build_source.py
+USER 10001:10001

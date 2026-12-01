@@ -12,3 +12,5 @@ config/*private*
 config/tls-*
 artifacts/
 *.tar.gz
+vendor/homr-617/**/*.onnx
+vendor/homr-main/**/*.onnx

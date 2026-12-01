@@ -24,7 +24,7 @@ class CloudStore:
         self.queue=queue or tasks_v2.CloudTasksClient()
         self.worker_url=os.getenv('MUSCAN_WORKER_URL','').rstrip('/')
         self.caller=os.environ['MUSCAN_TASK_CALLER']
-        self.parent=f'projects/{self.project}/locations/{self.region}/queues/muscan-omr'
+        self.parent=f'projects/{self.project}/locations/{self.region}/queues/'+os.getenv('MUSCAN_QUEUE','muscan-omr')
         self.namespace=os.getenv('MUSCAN_NAMESPACE','muscan')
     def ref(self,kind,key):return self.db_client.collection(self.namespace+'_'+kind).document(key)
     def txn(self,callback):return firestore.transactional(callback)(self.db_client.transaction())
